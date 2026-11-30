@@ -30,6 +30,7 @@ jobs:
   tag-has-release:
     name: tag-has-release
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       # Se prueba disparando, no leyendo: `.github/workflows/tag-has-release.test.sh` en
       # `studio-ci` extrae ESTE cuerpo y lo ejecuta con el shell real de GitHub contra un `gh` de
