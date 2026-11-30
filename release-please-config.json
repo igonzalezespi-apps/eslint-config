@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "release-type": "node",
+  "include-component-in-tag": false,
+  "include-v-in-tag": true,
+  "bump-minor-pre-major": true,
+  "bootstrap-sha": "765137093907e1bac127e95f3e94145d3be1ca81",
+  "changelog-sections": [
+    { "type": "feat", "section": "Novedades" },
+    { "type": "fix", "section": "Arreglos" },
+    { "type": "perf", "section": "Rendimiento" },
+    { "type": "revert", "section": "Revertido" },
+    { "type": "deps", "section": "Dependencias" },
+    { "type": "docs", "section": "Documentación", "hidden": true },
+    { "type": "chore", "section": "Mantenimiento", "hidden": true },
+    { "type": "ci", "section": "CI", "hidden": true },
+    { "type": "test", "section": "Pruebas", "hidden": true },
+    { "type": "refactor", "section": "Refactor", "hidden": true },
+    { "type": "build", "section": "Build", "hidden": true },
+    { "type": "style", "section": "Estilo", "hidden": true }
+  ],
+  "packages": {
+    ".": {
+      "package-name": "@studio/eslint-config",
+      "changelog-path": "CHANGELOG.md"
+    }
+  }
+}

@@ -10,7 +10,11 @@ cuyo producto es un conjunto de reglas.
 El histórico anterior a `0.2.3` se ha reconstruido a partir de los commits y los tags: este
 fichero se sembró el 2026-08-09, cuando se automatizaron los releases.
 
-## [Sin publicar]
+## Detalle de lo que entra en la versión siguiente a 0.2.3
+
+Escrito a mano antes de release-please. Las versiones nuevas las escribe release-please a partir
+de los títulos de las PR, justo debajo de esta sección (encima de 0.2.3); esto es el detalle de la
+primera de ellas.
 
 ### Cambiado
 

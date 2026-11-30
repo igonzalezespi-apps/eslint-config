@@ -35,8 +35,9 @@ Public (MIT). Consumers install it as a git dependency pinned by tag
 - When its checks are green you merge it yourself:
   `gh pr merge <n> --squash --match-head-commit <sha>`. If the change is delicate, first get a
   second read with `/code-review` in a clean context.
-- `main` and releases belong to the maintainer: while `develop` exists, the `develop` → `main`
-  promotion is theirs (merge commit), and a release tag must match `version` in `package.json`.
+- Versions come from release-please: it keeps one release PR (`release-please--*`) open against
+  `develop`, built from the PR titles. Merging it ships the version, and that is the maintainer's
+  call, never yours. `main` is frozen and unused.
 - What to ask the maintainer and what you decide comes from the machine's instructions; it is
   not repeated here.
 

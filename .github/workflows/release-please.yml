@@ -1,0 +1,68 @@
+# Versions with release-please. It keeps ONE release PR open against `develop`, with the next
+# version and the CHANGELOG computed from the squashed PR titles (Conventional Commits; `pr-title`
+# checks them). The version ships when the maintainer merges that PR: this run then tags `vX.Y.Z`
+# and publishes the GitHub release.
+#
+# Token: a GitHub App, not GITHUB_TOKEN, because what GITHUB_TOKEN creates triggers no workflow
+# and the release PR would be born without checks. The client id is a repo variable and the key a
+# repo secret; until both exist the run warns and does nothing, so this can land first.
+#
+# Only a push that touches what consumers install (or the release files) runs it, and by hand.
+# Public repo, so GitHub-hosted runners only.
+name: release-please
+
+on:
+  push:
+    branches: [develop]
+    paths:
+      - 'base.mjs'
+      - 'next.mjs'
+      - 'expo.mjs'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'README.md'
+      - 'CHANGELOG.md'
+      - '.release-please-manifest.json'
+      - 'release-please-config.json'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: The App credentials are set
+        id: app
+        env:
+          CLIENT_ID: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          HAS_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY != '' }}
+        run: |
+          if [ -z "$CLIENT_ID" ] || [ "$HAS_KEY" != "true" ]; then
+            echo "::warning::RELEASE_APP_CLIENT_ID (variable) or RELEASE_APP_PRIVATE_KEY (secret) is not set: no release PR this time."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: App token (this repo only)
+        if: steps.app.outputs.ready == 'true'
+        id: token
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+
+      - name: Release PR, or tag and release once it is merged
+        if: steps.app.outputs.ready == 'true'
+        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        with:
+          token: ${{ steps.token.outputs.token }}
+          target-branch: develop
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
