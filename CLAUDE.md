@@ -17,6 +17,17 @@ Public (MIT). Consumers install it as a git dependency pinned by tag
   opt-in changes. Details in `.claude/rules/configs.md`.
 - **Language:** reply to the maintainer in Spanish; code, comments and this file stay English.
 
+## Hard rules
+
+| Rule | Enforced by |
+|---|---|
+| No push to `main`/`develop`, no `v*` tag, no release: work goes through a PR | ruleset `ramas-largas` + machine guard |
+| Merge only with the head's checks green (`--match-head-commit`) | machine guard |
+| No secret in any file or commit | gitleaks (pre-commit and CI) |
+| No private project named anywhere in this repo | private-reference checker (git hooks) |
+| `CLAUDE.md` stays under 4 KB | CI (`CLAUDE.md size cap`) |
+| PR titles are Conventional Commits | CI (`pr-title`) |
+
 ## Flow
 
 - New worktree from `origin/develop`; PR into `develop`, landed by **squash**, so the PR title
@@ -41,4 +52,4 @@ pnpm test          # vitest; the tests in __tests__/ pin the exported rules and 
 
 - Presets: `*.mjs` at the root (the package `exports`); their tests: `__tests__/`.
 - Local hooks: `.githooks/` (gitleaks + private-name check). CI: `.github/workflows/` —
-  `ci.yml` (typecheck + test), `hygiene.yml` (gitleaks over history, CLAUDE.md ≤ 6 KB).
+  `ci.yml` (typecheck + test), `hygiene.yml` (gitleaks over history, CLAUDE.md ≤ 4 KB), `pr-title.yml`, weekly `security.yml`.
