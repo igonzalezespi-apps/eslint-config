@@ -16,4 +16,5 @@ paths:
   CI runs, after `pnpm install --frozen-lockfile`).
 - The ESLint plugins the presets import are `dependencies`, so a git install resolves them;
   `eslint` is a `peerDependency`, pinned by each consumer.
-- A release tag must match `version` in `package.json` (`tag-version-match` checks it).
+- Never edit `version` in `package.json` or `.release-please-manifest.json` by hand: release-please
+  moves both (a test checks they match).
