@@ -34,7 +34,7 @@ concurrency:
 
 jobs:
   release-please:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER_TARGET || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
       - name: The App credentials are set
